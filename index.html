@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق الأدوات | خالد العاني</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #004a87;
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --text: #2d3436;
+            --nav-bg: #ffffff;
+            --input-border: #dfe6e9;
+        }
+
+        [data-theme="dark"] {
+            --primary: #74b9ff;
+            --bg: #121212;
+            --card: #1e1e1e;
+            --text: #dfe6e9;
+            --nav-bg: #1e1e1e;
+            --input-border: #3e4042;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            transition: 0.3s;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        header {
+            padding: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.4s ease;
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-bottom: 120px;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        /* العلامة المائية مدمجة داخل البطاقة لضمان الظهور */
+        .card-footer-mark {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--input-border);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .input-box { text-align: right; margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--primary); }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--input-border);
+            border-radius: 15px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 1.1rem;
+            box-sizing: border-box;
+            outline: none;
+            font-family: 'Cairo';
+            text-align: center;
+        }
+
+        .result-highlight {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 1.2rem;
+        }
+
+        .hijri-badge {
+            margin-top: 15px;
+            padding: 15px;
+            border: 2px dashed var(--primary);
+            border-radius: 15px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 500px;
+            background: var(--nav-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            border: none; background: none; color: var(--text); opacity: 0.4;
+            cursor: pointer; display: flex; flex-direction: column; align-items: center;
+            font-family: 'Cairo'; font-size: 0.8rem; transition: 0.3s;
+        }
+
+        .nav-item.active { color: var(--primary); opacity: 1; font-weight: bold; }
+        .nav-icon { font-size: 1.5rem; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+    <header>
+        <h2 id="view-title" style="margin:0;">حساب العمر</h2>
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+    </header>
+
+    <div id="age-view" class="tab-content active">
+        <div class="card">
+            <div class="input-box">
+                <label>تاريخ الميلاد (ميلادي)</label>
+                <input type="date" id="birthdate" onchange="runAgeLogic()">
+            </div>
+            <div id="age-res" class="result-highlight" style="display:none;"></div>
+            <div id="hijri-res-area" style="display:none;">
+                <p style="margin: 15px 0 5px; font-size: 0.9rem; opacity:0.7;">التاريخ الهجري:</p>
+                <div id="hijri-res" class="hijri-badge"></div>
+            </div>
+            <div class="card-footer-mark">Powered by Khalid Alani</div>
+        </div>
+    </div>
+
+    <div id="temp-view" class="tab-content">
+        <div class="card">
+            <div class="input-box">
+                <label>سليزيوس (°C)</label>
+                <input type="number" id="c" placeholder="0" oninput="convertTemp('C')">
+            </div>
+            <div class="input-box">
+                <label>فهرنهايت (°F)</label>
+                <input type="number" id="f" placeholder="32" oninput="convertTemp('F')">
+            </div>
+            <div class="card-footer-mark">Powered by Khalid Alani</div>
+        </div>
+    </div>
+
+    <div id="weight-view" class="tab-content">
+        <div class="card">
+            <div class="input-box">
+                <label>كيلوغرام (Kg)</label>
+                <input type="number" id="kg" placeholder="0" oninput="convertWeight('KG')">
+            </div>
+            <div class="input-box">
+                <label>باوند (Lb)</label>
+                <input type="number" id="lb" placeholder="0" oninput="convertWeight('LB')">
+            </div>
+            <div class="card-footer-mark">Powered by Khalid Alani</div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('age', this)">
+            <span class="nav-icon">📅</span><span>العمر</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('temp', this)">
+            <span class="nav-icon">🌡️</span><span>الحرارة</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('weight', this)">
+            <span class="nav-icon">⚖️</span><span>الوزن</span>
+        </button>
+    </nav>
+</div>
+
+<script>
+    function switchTab(tab, btn) {
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+        document.getElementById(tab + '-view').classList.add('active');
+        btn.classList.add('active');
+        document.getElementById('view-title').innerText = btn.querySelector('span:last-child').innerText;
+    }
+
+    function runAgeLogic() {
+        const val = document.getElementById('birthdate').value;
+        if(!val) return;
+        const bDate = new Date(val);
+        const today = new Date();
+
+        let y = today.getFullYear() - bDate.getFullYear();
+        let m = today.getMonth() - bDate.getMonth();
+        let d = today.getDate() - bDate.getDate();
+        if (d < 0) { m--; d += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); }
+        if (m < 0) { y--; m += 12; }
+
+        document.getElementById('age-res').style.display = 'block';
+        document.getElementById('age-res').innerHTML = `عمرك: ${y} سنة و ${m} شهر`;
+
+        // حساب الهجري الرياضي المباشر
+        const jd = Math.floor((bDate.getTime() / 86400000) + 2440587.5);
+        let l = jd - 1948440 + 10632;
+        let n = Math.floor((l - 1) / 10631);
+        l = l - 10631 * n + 354;
+        let j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+        l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+        let month = Math.floor((24 * l) / 709);
+        let day = l - Math.floor((709 * month) / 24);
+        let year = 30 * n + j - 30;
+
+        const monthsAr = ["محرم", "صفر", "ربيع الأول", "ربيع الثاني", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
+        document.getElementById('hijri-res-area').style.display = 'block';
+        document.getElementById('hijri-res').innerText = `${day} ${monthsAr[month-1]} ${year} هـ`;
+    }
+
+    function convertTemp(u) {
+        const c = document.getElementById('c'), f = document.getElementById('f');
+        if(u==='C') f.value = c.value ? (c.value * 9/5 + 32).toFixed(2) : "";
+        else c.value = f.value ? ((f.value - 32) * 5/9).toFixed(2) : "";
+    }
+
+    function convertWeight(u) {
+        const kg = document.getElementById('kg'), lb = document.getElementById('lb');
+        if(u==='KG') lb.value = kg.value ? (kg.value * 2.20462).toFixed(2) : "";
+        else kg.value = lb.value ? (lb.value / 2.20462).toFixed(2) : "";
+    }
+
+    function toggleTheme() {
+        const b = document.body;
+        const isDark = b.getAttribute('data-theme') === 'dark';
+        b.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        document.getElementById('themeBtn').innerText = isDark ? "🌙" : "☀️";
+        localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    }
+
+    window.onload = () => {
+        if(localStorage.getItem('theme') === 'dark') {
+            document.body.setAttribute('data-theme', 'dark');
+            document.getElementById('themeBtn').innerText = "☀️";
+        }
+    };
+</script>
+</body>
+</html>
