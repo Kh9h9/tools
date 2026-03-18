@@ -2,298 +2,761 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تطبيق الأدوات | خالد العاني</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>工具箱 | </title>
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
+        /* === متغيرات متقدمة للثيم === */
         :root {
-            --primary: #004a87;
-            --bg: #f8f9fa;
-            --card: #ffffff;
-            --text: #2d3436;
-            --nav-bg: #ffffff;
-            --input-border: #dfe6e9;
+            --primary: #4361ee;
+            --primary-soft: #4895ef;
+            --secondary: #3f37c9;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --bg-light: #f0f2f5;
+            --bg-dark: #1a1b1e;
+            --card-light: rgba(255, 255, 255, 0.7);
+            --card-dark: rgba(30, 30, 30, 0.8);
+            --text-light: #2b2d42;
+            --text-dark: #edf2fb;
+            --shadow-light: 0 8px 32px rgba(0,0,0,0.1);
+            --shadow-dark: 0 8px 32px rgba(0,0,0,0.3);
+            --blur: blur(12px);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
         [data-theme="dark"] {
-            --primary: #74b9ff;
-            --bg: #121212;
-            --card: #1e1e1e;
-            --text: #dfe6e9;
-            --nav-bg: #1e1e1e;
-            --input-border: #3e4042;
+            --primary: #729bff;
+            --primary-soft: #5e8cff;
+            --bg: var(--bg-dark);
+            --card-bg: var(--card-dark);
+            --text: var(--text-dark);
+            --shadow: var(--shadow-dark);
+            --nav-bg: rgba(26, 27, 30, 0.8);
+        }
+
+        [data-theme="light"] {
+            --bg: var(--bg-light);
+            --card-bg: var(--card-light);
+            --text: var(--text-light);
+            --shadow: var(--shadow-light);
+            --nav-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            font-family: 'Cairo', sans-serif;
-            background-color: var(--bg);
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg);
             color: var(--text);
-            margin: 0;
+            min-height: 100vh;
             display: flex;
+            align-items: center;
             justify-content: center;
-            transition: 0.3s;
-            height: 100vh;
-            overflow: hidden;
+            transition: background 0.4s ease;
+            padding: 8px;
         }
 
-        .app-shell {
+        /* الحاوية الرئيسية بتصميم زجاجي */
+        .app-container {
             width: 100%;
-            max-width: 500px;
+            max-width: 420px; /* مثالي للهواتف بين 5-6.5 بوصة */
+            height: 800px; /* ثابت للحفاظ على التناسق */
+            max-height: 90vh;
+            background: var(--card-bg);
+            backdrop-filter: var(--blur);
+            -webkit-backdrop-filter: var(--blur);
+            border-radius: 40px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             position: relative;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: var(--transition);
         }
 
-        header {
-            padding: 25px;
+        /* رأس التطبيق */
+        .app-header {
+            padding: 20px 24px;
             display: flex;
-            justify-content: center;
             align-items: center;
-            position: relative;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .app-header h1 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .theme-toggle {
-            position: absolute;
-            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            color: white;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        /* شريط التنقل العلوي (Tabs) */
+        .nav-tabs {
+            display: flex;
+            padding: 12px 16px;
+            gap: 8px;
+            background: rgba(0,0,0,0.05);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            margin: 8px 16px;
+            border-radius: 50px;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 10px 0;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            opacity: 0.6;
+        }
+
+        .nav-tab i {
+            font-size: 1.1rem;
+        }
+
+        .nav-tab.active {
             background: var(--primary);
             color: white;
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
+            opacity: 1;
+            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
         }
 
-        .tab-content {
-            display: none;
-            padding: 20px;
-            animation: fadeIn 0.4s ease;
+        /* المحتوى الرئيسي (Scrollable) */
+        .content-area {
+            flex: 1;
             overflow-y: auto;
-            flex-grow: 1;
-            padding-bottom: 120px;
+            padding: 16px 20px;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
-        .tab-content.active { display: block; }
+        /* بطاقات الأدوات بتأثير زجاجي */
+        .tool-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: var(--blur);
+            -webkit-backdrop-filter: var(--blur);
+            border-radius: 32px;
+            padding: 24px 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: var(--transition);
+            animation: slideUp 0.5s ease;
+        }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .card {
-            background: var(--card);
-            padding: 25px;
-            border-radius: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            text-align: center;
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        /* عناوين الأدوات */
+        .tool-title {
+            font-size: 1.2rem;
+            font-weight: 700;
             margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+        }
+
+        .tool-title i {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* حقول الإدخال العصرية */
+        .input-group {
+            margin-bottom: 18px;
             position: relative;
         }
 
-        /* العلامة المائية مدمجة داخل البطاقة لضمان الظهور */
-        .card-footer-mark {
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 1px solid var(--input-border);
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--primary);
-            letter-spacing: 1px;
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text);
             opacity: 0.8;
         }
 
-        .input-box { text-align: right; margin-bottom: 20px; }
-        label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--primary); }
-
-        input {
-            width: 100%;
-            padding: 15px;
-            border: 2px solid var(--input-border);
-            border-radius: 15px;
-            background: var(--bg);
-            color: var(--text);
-            font-size: 1.1rem;
-            box-sizing: border-box;
-            outline: none;
-            font-family: 'Cairo';
-            text-align: center;
-        }
-
-        .result-highlight {
-            background: var(--primary);
-            color: white;
-            padding: 15px;
-            border-radius: 15px;
-            font-weight: bold;
-            margin-top: 15px;
-            font-size: 1.2rem;
-        }
-
-        .hijri-badge {
-            margin-top: 15px;
-            padding: 15px;
-            border: 2px dashed var(--primary);
-            border-radius: 15px;
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 1.3rem;
-        }
-
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            max-width: 500px;
-            background: var(--nav-bg);
+        .input-wrapper {
+            position: relative;
             display: flex;
-            justify-content: space-around;
-            padding: 15px 0;
-            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
-            border-top-left-radius: 30px;
-            border-top-right-radius: 30px;
-            z-index: 1000;
+            align-items: center;
         }
 
-        .nav-item {
-            border: none; background: none; color: var(--text); opacity: 0.4;
-            cursor: pointer; display: flex; flex-direction: column; align-items: center;
-            font-family: 'Cairo'; font-size: 0.8rem; transition: 0.3s;
+        .input-wrapper i {
+            position: absolute;
+            right: 16px;
+            color: var(--primary);
+            font-size: 1.1rem;
         }
 
-        .nav-item.active { color: var(--primary); opacity: 1; font-weight: bold; }
-        .nav-icon { font-size: 1.5rem; margin-bottom: 4px; }
+        input, select {
+            width: 100%;
+            padding: 16px 50px 16px 20px;
+            border: 2px solid transparent;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            color: var(--text);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.25);
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.2);
+        }
+
+        input[type="date"] {
+            color-scheme: dark; /* تحسين لمظهر التقويم */
+        }
+
+        /* أزرار الإجراءات */
+        .action-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 30px rgba(67, 97, 238, 0.5);
+        }
+
+        /* منطقة عرض النتائج */
+        .result-box {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 30px;
+            background: rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.15);
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .hijri-result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 30px;
+            background: rgba(247, 37, 133, 0.1);
+            border: 2px dashed var(--accent);
+            color: var(--accent);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* تذييل البطاقة */
+        .card-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.75rem;
+            opacity: 0.5;
+            letter-spacing: 1px;
+        }
+
+        /* إخفاء المحتوى غير النشط */
+        .tool-pane {
+            display: none;
+        }
+
+        .tool-pane.active {
+            display: block;
+        }
+
+        /* تخصيص شريط التمرير */
+        .content-area::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .content-area::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .content-area::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* تحسينات للهواتف الصغيرة */
+        @media (max-width: 380px) {
+            .app-container {
+                max-width: 100%;
+                height: auto;
+                border-radius: 30px;
+            }
+            .nav-tab span {
+                display: none;
+            }
+            .nav-tab i {
+                font-size: 1.3rem;
+            }
+            .tool-title {
+                font-size: 1rem;
+            }
+        }
+
+        /* تأثيرات إضافية */
+        .glow-text {
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .clear-btn {
+            position: absolute;
+            left: 16px;
+            background: none;
+            border: none;
+            color: var(--text);
+            opacity: 0.5;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .clear-btn:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
     </style>
 </head>
 <body>
+    <div class="app-container" id="appContainer">
+        <header class="app-header">
+            <h1>🧰 أدواتي الذكية</h1>
+            <button class="theme-toggle" id="themeToggle" aria-label="تبديل الثيم">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
 
-<div class="app-shell">
-    <header>
-        <h2 id="view-title" style="margin:0;">حساب العمر</h2>
-        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
-    </header>
+        <!-- تبويبات التنقل -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="age"><i class="fas fa-calendar-alt"></i><span>العمر</span></button>
+            <button class="nav-tab" data-tab="temp"><i class="fas fa-temperature-high"></i><span>الحرارة</span></button>
+            <button class="nav-tab" data-tab="weight"><i class="fas fa-weight-scale"></i><span>الوزن</span></button>
+        </nav>
 
-    <div id="age-view" class="tab-content active">
-        <div class="card">
-            <div class="input-box">
-                <label>تاريخ الميلاد (ميلادي)</label>
-                <input type="date" id="birthdate" onchange="runAgeLogic()">
+        <!-- منطقة المحتوى -->
+        <div class="content-area" id="contentArea">
+            <!-- أداة العمر -->
+            <div class="tool-pane active" id="agePane">
+                <div class="tool-card">
+                    <div class="tool-title">
+                        <i class="fas fa-birthday-cake"></i> حساب العمر
+                    </div>
+                    <div class="input-group">
+                        <label>📅 تاريخ الميلاد</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-calendar-day"></i>
+                            <input type="date" id="birthdate" value="2000-01-01">
+                            <button class="clear-btn" onclick="document.getElementById('birthdate').value=''; runAgeLogic();"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <button class="action-btn" onclick="runAgeLogic()"><i class="fas fa-calculator"></i> احسب عمري</button>
+                    
+                    <div id="ageResult" class="result-box" style="display: none;"></div>
+                    <div id="hijriResult" class="result-box hijri-result" style="display: none;"></div>
+                    
+                    <div class="card-footer">
+                        <i class="fas fa-code"></i> 
+                    </div>
+                </div>
             </div>
-            <div id="age-res" class="result-highlight" style="display:none;"></div>
-            <div id="hijri-res-area" style="display:none;">
-                <p style="margin: 15px 0 5px; font-size: 0.9rem; opacity:0.7;">التاريخ الهجري:</p>
-                <div id="hijri-res" class="hijri-badge"></div>
+
+            <!-- أداة الحرارة -->
+            <div class="tool-pane" id="tempPane">
+                <div class="tool-card">
+                    <div class="tool-title">
+                        <i class="fas fa-temperature-low"></i> تحويل الحرارة
+                    </div>
+                    <div class="input-group">
+                        <label>🌡️ سليزيوس (°C)</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-thermometer-half"></i>
+                            <input type="number" id="celsius" placeholder="0" step="any">
+                            <button class="clear-btn" onclick="document.getElementById('celsius').value=''; convertTemp('C');"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>🌡️ فهرنهايت (°F)</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-thermometer-full"></i>
+                            <input type="number" id="fahrenheit" placeholder="32" step="any">
+                            <button class="clear-btn" onclick="document.getElementById('fahrenheit').value=''; convertTemp('F');"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <button class="action-btn" onclick="convertTemp('C')"><i class="fas fa-exchange-alt"></i> تحويل</button>
+                </div>
             </div>
-            <div class="card-footer-mark">Powered by Khalid Alani</div>
+
+            <!-- أداة الوزن -->
+            <div class="tool-pane" id="weightPane">
+                <div class="tool-card">
+                    <div class="tool-title">
+                        <i class="fas fa-weight-hanging"></i> تحويل الوزن
+                    </div>
+                    <div class="input-group">
+                        <label>⚖️ كيلوغرام (Kg)</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-dumbbell"></i>
+                            <input type="number" id="kg" placeholder="0" step="any">
+                            <button class="clear-btn" onclick="document.getElementById('kg').value=''; convertWeight('KG');"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>⚖️ باوند (Lb)</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-weight-scale"></i>
+                            <input type="number" id="lb" placeholder="0" step="any">
+                            <button class="clear-btn" onclick="document.getElementById('lb').value=''; convertWeight('LB');"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    <button class="action-btn" onclick="convertWeight('KG')"><i class="fas fa-arrows-rotate"></i> تحويل</button>
+                </div>
+            </div>
         </div>
+
+        <!-- عنصر لعرض أي رسائل (اختياري) -->
+        <div id="toastMessage" style="display: none;"></div>
     </div>
 
-    <div id="temp-view" class="tab-content">
-        <div class="card">
-            <div class="input-box">
-                <label>سليزيوس (°C)</label>
-                <input type="number" id="c" placeholder="0" oninput="convertTemp('C')">
-            </div>
-            <div class="input-box">
-                <label>فهرنهايت (°F)</label>
-                <input type="number" id="f" placeholder="32" oninput="convertTemp('F')">
-            </div>
-            <div class="card-footer-mark">Powered by Khalid Alani</div>
-        </div>
-    </div>
+    <script>
+        (function() {
+            'use strict';
 
-    <div id="weight-view" class="tab-content">
-        <div class="card">
-            <div class="input-box">
-                <label>كيلوغرام (Kg)</label>
-                <input type="number" id="kg" placeholder="0" oninput="convertWeight('KG')">
-            </div>
-            <div class="input-box">
-                <label>باوند (Lb)</label>
-                <input type="number" id="lb" placeholder="0" oninput="convertWeight('LB')">
-            </div>
-            <div class="card-footer-mark">Powered by Khalid Alani</div>
-        </div>
-    </div>
+            // === تهيئة العناصر ===
+            const elements = {
+                themeToggle: document.getElementById('themeToggle'),
+                container: document.getElementById('appContainer'),
+                birthdate: document.getElementById('birthdate'),
+                ageResult: document.getElementById('ageResult'),
+                hijriResult: document.getElementById('hijriResult'),
+                celsius: document.getElementById('celsius'),
+                fahrenheit: document.getElementById('fahrenheit'),
+                kg: document.getElementById('kg'),
+                lb: document.getElementById('lb'),
+                navTabs: document.querySelectorAll('.nav-tab'),
+                panes: {
+                    age: document.getElementById('agePane'),
+                    temp: document.getElementById('tempPane'),
+                    weight: document.getElementById('weightPane')
+                }
+            };
 
-    <nav class="bottom-nav">
-        <button class="nav-item active" onclick="switchTab('age', this)">
-            <span class="nav-icon">📅</span><span>العمر</span>
-        </button>
-        <button class="nav-item" onclick="switchTab('temp', this)">
-            <span class="nav-icon">🌡️</span><span>الحرارة</span>
-        </button>
-        <button class="nav-item" onclick="switchTab('weight', this)">
-            <span class="nav-icon">⚖️</span><span>الوزن</span>
-        </button>
-    </nav>
-</div>
+            // أسماء الأشهر الهجرية
+            const hijriMonths = [
+                "محرم", "صفر", "ربيع الأول", "ربيع الثاني", 
+                "جمادى الأولى", "جمادى الآخرة", "رجب", 
+                "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"
+            ];
 
-<script>
-    function switchTab(tab, btn) {
-        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-        document.getElementById(tab + '-view').classList.add('active');
-        btn.classList.add('active');
-        document.getElementById('view-title').innerText = btn.querySelector('span:last-child').innerText;
-    }
+            // === إدارة الثيم ===
+            function initTheme() {
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                updateThemeIcon(savedTheme);
+            }
 
-    function runAgeLogic() {
-        const val = document.getElementById('birthdate').value;
-        if(!val) return;
-        const bDate = new Date(val);
-        const today = new Date();
+            function toggleTheme() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcon(newTheme);
+            }
 
-        let y = today.getFullYear() - bDate.getFullYear();
-        let m = today.getMonth() - bDate.getMonth();
-        let d = today.getDate() - bDate.getDate();
-        if (d < 0) { m--; d += new Date(today.getFullYear(), today.getMonth(), 0).getDate(); }
-        if (m < 0) { y--; m += 12; }
+            function updateThemeIcon(theme) {
+                const icon = elements.themeToggle.querySelector('i');
+                if (theme === 'dark') {
+                    icon.className = 'fas fa-sun';
+                } else {
+                    icon.className = 'fas fa-moon';
+                }
+            }
 
-        document.getElementById('age-res').style.display = 'block';
-        document.getElementById('age-res').innerHTML = `عمرك: ${y} سنة و ${m} شهر`;
+            // === تبديل التبويبات ===
+            function switchTab(tabId) {
+                // تحديث الأزرار
+                elements.navTabs.forEach(btn => {
+                    const btnTab = btn.dataset.tab;
+                    if (btnTab === tabId) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
 
-        // حساب الهجري الرياضي المباشر
-        const jd = Math.floor((bDate.getTime() / 86400000) + 2440587.5);
-        let l = jd - 1948440 + 10632;
-        let n = Math.floor((l - 1) / 10631);
-        l = l - 10631 * n + 354;
-        let j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
-        l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
-        let month = Math.floor((24 * l) / 709);
-        let day = l - Math.floor((709 * month) / 24);
-        let year = 30 * n + j - 30;
+                // إظهار الجزء المناسب
+                Object.keys(elements.panes).forEach(key => {
+                    if (key === tabId) {
+                        elements.panes[key].classList.add('active');
+                    } else {
+                        elements.panes[key].classList.remove('active');
+                    }
+                });
+            }
 
-        const monthsAr = ["محرم", "صفر", "ربيع الأول", "ربيع الثاني", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
-        document.getElementById('hijri-res-area').style.display = 'block';
-        document.getElementById('hijri-res').innerText = `${day} ${monthsAr[month-1]} ${year} هـ`;
-    }
+            // === حساب العمر (محسن) ===
+            function runAgeLogic() {
+                const birthValue = elements.birthdate.value;
+                if (!birthValue) {
+                    elements.ageResult.style.display = 'none';
+                    elements.hijriResult.style.display = 'none';
+                    return;
+                }
 
-    function convertTemp(u) {
-        const c = document.getElementById('c'), f = document.getElementById('f');
-        if(u==='C') f.value = c.value ? (c.value * 9/5 + 32).toFixed(2) : "";
-        else c.value = f.value ? ((f.value - 32) * 5/9).toFixed(2) : "";
-    }
+                const birthDate = new Date(birthValue);
+                if (isNaN(birthDate.getTime())) {
+                    showToast('❌ تاريخ غير صالح', 2000);
+                    return;
+                }
 
-    function convertWeight(u) {
-        const kg = document.getElementById('kg'), lb = document.getElementById('lb');
-        if(u==='KG') lb.value = kg.value ? (kg.value * 2.20462).toFixed(2) : "";
-        else kg.value = lb.value ? (lb.value / 2.20462).toFixed(2) : "";
-    }
+                const today = new Date();
+                let years = today.getFullYear() - birthDate.getFullYear();
+                let months = today.getMonth() - birthDate.getMonth();
+                let days = today.getDate() - birthDate.getDate();
 
-    function toggleTheme() {
-        const b = document.body;
-        const isDark = b.getAttribute('data-theme') === 'dark';
-        b.setAttribute('data-theme', isDark ? 'light' : 'dark');
-        document.getElementById('themeBtn').innerText = isDark ? "🌙" : "☀️";
-        localStorage.setItem('theme', isDark ? 'light' : 'dark');
-    }
+                if (days < 0) {
+                    months--;
+                    const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                    days += lastMonth.getDate();
+                }
+                if (months < 0) {
+                    years--;
+                    months += 12;
+                }
 
-    window.onload = () => {
-        if(localStorage.getItem('theme') === 'dark') {
-            document.body.setAttribute('data-theme', 'dark');
-            document.getElementById('themeBtn').innerText = "☀️";
-        }
-    };
-</script>
+                // عرض العمر
+                elements.ageResult.style.display = 'block';
+                elements.ageResult.innerHTML = `🎂 عمرك: <strong>${years}</strong> سنة و <strong>${months}</strong> شهراً و <strong>${days}</strong> يوماً`;
+
+                // حساب الهجري (خوارزمية محسنة)
+                const hijri = gregorianToHijri(birthDate);
+                if (hijri) {
+                    elements.hijriResult.style.display = 'block';
+                    elements.hijriResult.innerHTML = `📆 الهجري: <strong>${hijri.day} ${hijriMonths[hijri.month - 1]} ${hijri.year} هـ</strong>`;
+                } else {
+                    elements.hijriResult.style.display = 'none';
+                }
+            }
+
+            // خوارزمية تحويل ميلادي إلى هجري (دقيقة نسبياً)
+            function gregorianToHijri(date) {
+                // مستندة إلى خوارزمية كوستر
+                const gYear = date.getFullYear();
+                const gMonth = date.getMonth() + 1;
+                const gDay = date.getDate();
+
+                // حساب الجوليان داي
+                let jd = Math.floor((1461 * (gYear + 4800 + Math.floor((gMonth - 14) / 12))) / 4) +
+                         Math.floor((367 * (gMonth - 2 - 12 * (Math.floor((gMonth - 14) / 12)))) / 12) -
+                         Math.floor((3 * (Math.floor((gYear + 4900 + Math.floor((gMonth - 14) / 12)) / 100))) / 4) +
+                         gDay - 32075;
+
+                // تحويل إلى هجري
+                let l = jd - 1948440 + 10632;
+                let n = Math.floor((l - 1) / 10631);
+                l = l - 10631 * n + 354;
+                let j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+                l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+                let month = Math.floor((24 * l) / 709);
+                let day = l - Math.floor((709 * month) / 24);
+                let year = 30 * n + j - 30;
+
+                return { year, month, day };
+            }
+
+            // === تحويل درجة الحرارة ===
+            function convertTemp(unit) {
+                const c = elements.celsius;
+                const f = elements.fahrenheit;
+
+                if (unit === 'C') {
+                    if (c.value === '') {
+                        f.value = '';
+                        return;
+                    }
+                    const celsius = parseFloat(c.value);
+                    if (!isNaN(celsius)) {
+                        f.value = (celsius * 9/5 + 32).toFixed(2);
+                    } else {
+                        f.value = '';
+                    }
+                } else {
+                    if (f.value === '') {
+                        c.value = '';
+                        return;
+                    }
+                    const fahr = parseFloat(f.value);
+                    if (!isNaN(fahr)) {
+                        c.value = ((fahr - 32) * 5/9).toFixed(2);
+                    } else {
+                        c.value = '';
+                    }
+                }
+            }
+
+            // === تحويل الوزن ===
+            function convertWeight(unit) {
+                const kg = elements.kg;
+                const lb = elements.lb;
+
+                if (unit === 'KG') {
+                    if (kg.value === '') {
+                        lb.value = '';
+                        return;
+                    }
+                    const kgVal = parseFloat(kg.value);
+                    if (!isNaN(kgVal)) {
+                        lb.value = (kgVal * 2.20462).toFixed(2);
+                    } else {
+                        lb.value = '';
+                    }
+                } else {
+                    if (lb.value === '') {
+                        kg.value = '';
+                        return;
+                    }
+                    const lbVal = parseFloat(lb.value);
+                    if (!isNaN(lbVal)) {
+                        kg.value = (lbVal / 2.20462).toFixed(2);
+                    } else {
+                        kg.value = '';
+                    }
+                }
+            }
+
+            // === عرض رسالة منبثقة بسيطة (toast) ===
+            function showToast(message, duration = 1500) {
+                // يمكن تنفيذها بسيطة باستخدام alert مؤقتاً
+                alert(message); // استبدالها بـ Toast محسن إذا أردت
+            }
+
+            // === ربط الأحداث ===
+            function bindEvents() {
+                // تبديل التبويبات
+                elements.navTabs.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const tab = e.currentTarget.dataset.tab;
+                        switchTab(tab);
+                    });
+                });
+
+                // الثيم
+                elements.themeToggle.addEventListener('click', toggleTheme);
+
+                // تحويل الحرارة عند الكتابة
+                elements.celsius.addEventListener('input', () => convertTemp('C'));
+                elements.fahrenheit.addEventListener('input', () => convertTemp('F'));
+
+                // تحويل الوزن عند الكتابة
+                elements.kg.addEventListener('input', () => convertWeight('KG'));
+                elements.lb.addEventListener('input', () => convertWeight('LB'));
+
+                // عند تغيير تاريخ الميلاد، احسب تلقائياً (اختياري)
+                elements.birthdate.addEventListener('change', runAgeLogic);
+
+                // مسح الحقول بزر clear (تم تنفيذه في onclick لكن يمكن تحسينه)
+            }
+
+            // === تهيئة أولية ===
+            function init() {
+                initTheme();
+                bindEvents();
+                // حساب العمر افتراضياً إذا كان التاريخ موجوداً
+                if (elements.birthdate.value) {
+                    runAgeLogic();
+                }
+                // تعريض الدوال للنطاق العام للاستخدام في onclick
+                window.runAgeLogic = runAgeLogic;
+                window.convertTemp = convertTemp;
+                window.convertWeight = convertWeight;
+                window.switchTab = switchTab;
+            }
+
+            // بدء التطبيق
+            init();
+        })();
+    </script>
 </body>
 </html>
